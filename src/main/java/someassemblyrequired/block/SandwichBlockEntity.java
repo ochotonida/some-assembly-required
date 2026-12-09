@@ -48,6 +48,12 @@ public class SandwichBlockEntity extends BlockEntity {
         if (level == null) {
             return InteractionResult.SUCCESS_NO_ITEM_USED;
         }
+        if (contents.isEmpty()) {
+            if (!level.isClientSide) {
+                level.removeBlock(getBlockPos(), false);
+            }
+            return InteractionResult.PASS;
+        }
 
         ItemStack stack = contents.getLast();
         Ingredients.playRemoveSound(stack, level, player, getBlockPos());
