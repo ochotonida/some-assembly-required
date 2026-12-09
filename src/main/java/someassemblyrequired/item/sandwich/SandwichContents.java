@@ -46,6 +46,9 @@ public final class SandwichContents extends AbstractList<ItemStack> {
     }
 
     public SandwichContents dropLast() {
+        if (isEmpty()) {
+            return EMPTY;
+        }
         List<ItemStack> items = new ArrayList<>(this);
         items.removeLast();
         return new SandwichContents(items);
